@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ghost Picks Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Ghost Picks Live — a live slip tracker. Black night, ghost white, electric green #3dff8f. */
+:root{color-scheme:dark;--bg:#06080a;--card:#0f1418;--card2:#151c21;--ink:#eef4f7;--mute:#8a98a3;--line:#1e272d;--hi:#3dff8f;--hink:#03150a;--neg:#ff6b6b;--amb:#ffd666}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 380px at 50% -120px,rgb(61 255 143/.10),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+.logo{width:56px;height:56px;flex:none;overflow:visible;filter:drop-shadow(0 0 10px rgb(61 255 143/.35))}
+.logo .fl,.logo .rg,.logo .pu,.logo .gl{transform-box:fill-box}.logo .rg{transform-origin:center;animation:lrg 9s linear infinite}
+@keyframes lrg{to{transform:rotate(360deg)}}
+h1{font-family:'Chakra Petch',sans-serif;font-size:28px;line-height:1.05;margin:0}h1 span{color:var(--hi);text-shadow:0 0 14px rgb(61 255 143/.45)}
+h2{font-family:'Chakra Petch',sans-serif;font-size:20px;margin:0}
+.status{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}.dot.live{background:var(--neg);box-shadow:0 0 0 0 rgb(255 107 107/.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgb(255 107 107/0)}100%{box-shadow:0 0 0 0 rgb(255 107 107/0)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.stat{padding:10px 12px}.stat b{display:block;font-size:24px;font-weight:800;line-height:1.15}.stat span{font-size:12px;color:var(--mute);font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{border:0;border-radius:0;background:none;color:var(--mute);font-family:'Chakra Petch',sans-serif;font-size:17px;min-height:46px;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--hi);border-bottom-color:var(--hi)}
+button,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{cursor:pointer;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700}
+button.pri{background:var(--hi);color:var(--hink);border-color:var(--hi)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #eafff3;outline-offset:2px}
+input,textarea{min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);width:100%}
+textarea{min-height:90px;font-size:13px;font-family:ui-monospace,monospace}
+.list{display:grid;gap:12px}
+.slip{overflow:hidden}.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px}
+.shead .t{font-family:'Chakra Petch',sans-serif;font-size:18px;font-weight:700}.meta{font-size:13px;color:var(--mute);font-weight:600}
+.badge{padding:4px 10px;border-radius:10px;font-weight:800;font-size:13px;white-space:nowrap;border:1px solid var(--line);background:var(--card2)}
+.badge.won{background:var(--hi);color:var(--hink);border-color:var(--hi)}.badge.lost{background:rgb(255 107 107/.15);color:var(--neg);border-color:rgb(255 107 107/.4)}
+.badge.live{color:var(--neg);border-color:rgb(255 107 107/.4)}.badge.alive{color:var(--hi);border-color:rgb(61 255 143/.4)}
+.leg{padding:11px 14px;border-top:1px solid var(--line)}
+.lt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.lt .nm{font-weight:800}
+.val{font-weight:800;white-space:nowrap;font-size:18px}.val small{font-size:13px;color:var(--mute);font-weight:700}
+.prog{position:relative;height:10px;border-radius:5px;background:var(--line);margin:8px 0 4px;overflow:visible}
+.prog i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--mute)}
+.prog .ln{position:absolute;top:-4px;bottom:-4px;width:2px;background:#eef4f7;border-radius:1px}
+.leg.hit .prog i,.leg.pace .prog i{background:var(--hi);box-shadow:0 0 10px rgb(61 255 143/.5)}.leg.lost .prog i{background:var(--neg)}.leg.behind .prog i{background:var(--amb)}
+.lb{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--mute)}
+.pill{font-weight:800}.leg.hit .pill{color:var(--hi)}.leg.lost .pill{color:var(--neg)}.leg.behind .pill{color:var(--amb)}.leg.pace .pill{color:var(--hi)}
+.leg.flash{animation:flash 1.2s ease}@keyframes flash{0%{background:rgb(61 255 143/.35)}100%{background:transparent}}
+.sfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:rgb(0 0 0/.25);font-size:14px;font-weight:700}
+.sfoot .acts{display:flex;gap:6px}.sfoot button{min-height:38px;padding:0 12px;font-size:14px}
+.stake{width:90px;min-height:38px;padding:6px 10px;font-size:15px}
+.empty{padding:24px 16px;text-align:center;color:var(--mute);font-weight:600}
+.pos{color:var(--hi)}.neg{color:var(--neg)}
+.howto{padding:16px}.howto ol{margin:8px 0 0;padding-left:20px}.howto li{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--hi);color:var(--hink);padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="20 15 380 380" role="img" aria-label="Ghost Picks logo"><circle cx="210" cy="205" r="182" fill="#0f1418"/><g class="rg"><circle cx="210" cy="205" r="182" fill="none" stroke="#3dff8f" stroke-width="6" stroke-dasharray="70 22 8 22" stroke-linecap="round"/></g><g transform="translate(26 10) scale(0.9)"><g class="fl"><path d="M118 318 C108 250 104 170 128 122 C150 78 186 66 212 68 C262 72 296 116 300 178 C303 226 298 272 296 318 Q282 300 268 316 Q252 334 238 314 Q224 296 210 316 Q194 336 180 314 Q166 296 150 316 Q134 334 118 318 Z" fill="none" stroke="#3dff8f" stroke-width="22" stroke-linejoin="round"/><path d="M118 318 C108 250 104 170 128 122 C150 78 186 66 212 68 C262 72 296 116 300 178 C303 226 298 272 296 318 Q282 300 268 316 Q252 334 238 314 Q224 296 210 316 Q194 336 180 314 Q166 296 150 316 Q134 334 118 318 Z" fill="#eef4f7" stroke="#0b0f12" stroke-width="8" stroke-linejoin="round"/><path d="M262 92 C292 118 302 170 298 230 C296 270 296 300 296 318 Q282 300 268 316 C278 250 282 160 262 92 Z" fill="#c4d2db"/><path d="M148 148 L188 164" stroke="#0b0f12" stroke-width="9" stroke-linecap="round"/><path d="M254 148 L214 164" stroke="#0b0f12" stroke-width="9" stroke-linecap="round"/><path d="M160 180 Q172 168 184 180" fill="none" stroke="#0b0f12" stroke-width="7" stroke-linecap="round"/><ellipse cx="230" cy="180" rx="11" ry="14" fill="#0b0f12"/><circle class="gl" cx="233" cy="175" r="4" fill="#3dff8f"/><path d="M160 214 Q200 252 244 212 Q238 240 200 244 Q168 242 160 214 Z" fill="#0b0f12"/><path d="M176 222 L182 234 L188 224 Z M214 224 L220 234 L226 222 Z" fill="#eef4f7"/><g transform="translate(208 262)"><g class="pu"><g transform="scale(1.0)"><path d="M-26 6 C-62 26 -66 96 -2 100 C62 100 62 26 26 6 Z" fill="#3dff8f" stroke="#0b0f12" stroke-width="6" stroke-linejoin="round"/><path d="M12 16 C40 32 46 80 14 95 C46 92 56 60 40 30 C33 20 22 13 12 16 Z" fill="#1fae5c"/><path d="M-20 -2 C-30 -22 -12 -30 -6 -14 C-2 -28 14 -28 10 -12 C20 -26 34 -14 20 -2 Z" fill="#3dff8f" stroke="#0b0f12" stroke-width="5" stroke-linejoin="round"/><rect x="-24" y="-3" width="48" height="13" rx="6.5" fill="#1fae5c" stroke="#0b0f12" stroke-width="5"/><text x="-2" y="76" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="46" fill="#04140a">$</text></g></g></g><ellipse cx="160" cy="290" rx="20" ry="15" transform="rotate(30 160 290)" fill="#eef4f7" stroke="#0b0f12" stroke-width="6"/><ellipse cx="256" cy="290" rx="20" ry="15" transform="rotate(-30 256 290)" fill="#eef4f7" stroke="#0b0f12" stroke-width="6"/></g></g></svg>
+    <div><h1>Ghost <span>Picks</span> Live</h1><div class="status"><span class="dot" id="dot"></span><span id="stat">Loading…</span></div></div>
+  </header>
+  <div class="stats">
+    <div class="card stat"><b id="sOpen">0</b><span>open slips</span></div>
+    <div class="card stat"><b id="sRec">0-0</b><span>won-lost</span></div>
+    <div class="card stat"><b id="sPL">$0</b><span>profit</span></div>
+  </div>
+  <div class="tabs" role="tablist"><button id="tOpen" class="on">Open</button><button id="tDone">Settled</button></div>
+  <div class="list" id="list"></div>
+  <details class="card howto" style="margin-top:16px">
+    <summary style="font-weight:800;cursor:pointer">Add a slip with a code</summary>
+    <p class="meta">In Ghost Picks, open your Slip and tap Track live. If the link doesn't open, copy the code and paste it here.</p>
+    <textarea id="code" placeholder="Paste a Ghost Picks slip code"></textarea>
+    <button class="pri" id="addCode" style="margin-top:8px">Add slip</button>
+  </details>
+  <p class="meta" style="margin-top:16px">Live stats from ESPN, refreshed every 15 seconds while games are on. Slips are saved on this device. A tracker, not a sportsbook: always check results in the PrizePicks app. Help: 1-800-GAMBLER.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='gpLive';
+let SL=[];try{SL=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){SL=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SL))}catch(e){}};
+let tab='open',toastT;
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)};
+const PATH={NBA:'basketball/nba',NFL:'football/nfl',NHL:'hockey/nhl'};
+const GAME_MIN={NBA:[4,12],NFL:[4,15],NHL:[3,20]};
+// stat label -> parts: [short label, "group:key", part index of "a-b" or "a/b"]
+const BOX={
+ NBA:{'Points':[['PTS','*:points']],'Rebounds':[['REB','*:rebounds']],'Assists':[['AST','*:assists']],'3-PT Made':[['3PM','*:threePointFieldGoalsMade-threePointFieldGoalsAttempted',0]],
+  'Pts+Rebs+Asts':[['PTS','*:points'],['REB','*:rebounds'],['AST','*:assists']],'Pts+Rebs':[['PTS','*:points'],['REB','*:rebounds']],'Pts+Asts':[['PTS','*:points'],['AST','*:assists']],'Rebs+Asts':[['REB','*:rebounds'],['AST','*:assists']]},
+ NFL:{'Pass Yards':[['PASS','passing:passingYards']],'Pass TDs':[['TD','passing:passingTouchdowns']],'Completions':[['CMP','passing:completions/passingAttempts',0]],'Pass Attempts':[['ATT','passing:completions/passingAttempts',1]],
+  'Rush Yards':[['RUSH','rushing:rushingYards']],'Rush Attempts':[['CAR','rushing:rushingAttempts']],'Receptions':[['REC','receiving:receptions']],'Receiving Yards':[['REC','receiving:receivingYards']],
+  'Rush+Rec Yards':[['RUSH','rushing:rushingYards'],['REC','receiving:receivingYards']],'Interceptions':[['INT','passing:interceptions']]},
+ NHL:{'Shots on Goal':[['SOG','*:shotsTotal']],'Points':[['G','*:goals'],['A','*:assists']],'Assists':[['A','*:assists']],'Goals':[['G','*:goals']],'Goalie Saves':[['SV','goalies:saves']],'Blocked Shots':[['BLK','*:blockedShots']]}};
+const nick=n=>String(n||'').trim().split(/\s+/).pop().toLowerCase();
+const norm=n=>String(n||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z ]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/\s+/g,' ').trim();
+const ymd=iso=>{const d=new Date(new Date(iso).getTime()-6*3600e3);return d.toISOString().slice(0,10).replace(/-/g,'')};
+const fmtT=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})};
+const money=x=>(x<0?'−$':'$')+Math.abs(x).toFixed(2).replace(/\.00$/,'');
+
+// ---------- import ----------
+function b64dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+function addPayload(str){let d;try{d=JSON.parse(b64dec(str.trim()))}catch(e){try{d=JSON.parse(str)}catch(e2){toast("That code didn't work. Copy it again from Ghost Picks.");return false}}
+  if(!d||!Array.isArray(d.legs)||!d.legs.length){toast('No legs found in that code.');return false}
+  if(SL.some(s=>s.id===d.id)){toast('That slip is already tracked.');return false}
+  const legs=d.legs.slice(0,6).map(l=>({sport:String(l.sport||''),player:String(l.player||''),eid:String(l.eid||''),stat:String(l.stat||''),line:Number(l.line),side:l.side==='Under'?'Under':'Over',home:String(l.home||''),away:String(l.away||''),start:String(l.start||''),game:String(l.game||'')}));
+  SL.unshift({id:String(d.id||Date.now()),created:Date.now(),type:d.type==='flex'?'flex':'power',pay:d.pay||null,stake:Number(d.stake)||10,legs,done:false});
+  save();toast(`Tracking a ${legs.length}-pick ${d.type==='flex'?'Flex':'Power'} slip`);tick(true);return true}
+function fromHash(){const m=location.hash.match(/add=([^&]+)/);if(m){addPayload(m[1]);history.replaceState(null,'',location.pathname+location.search)}}
+
+// ---------- ESPN ----------
+const SB={},SUM={};
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function findEvent(l){const k=l.sport+ymd(l.start);if(!SB[k]||Date.now()-SB[k].t>60e3){try{SB[k]={t:Date.now(),d:await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${PATH[l.sport]}/scoreboard?dates=${ymd(l.start)}`)}}catch(e){return null}}
+  const evs=(SB[k].d.events||[]);const h=nick(l.home),a=nick(l.away);
+  return evs.find(e=>{const ns=e.competitions[0].competitors.map(c=>nick(c.team.displayName));return ns.includes(h)&&ns.includes(a)})||null}
+async function summary(sport,id,fresh){const k=sport+id;if(!SUM[k]||fresh){try{SUM[k]=await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${PATH[sport]}/summary?event=${id}`)}catch(e){}}return SUM[k]}
+function statOf(sumD,l){const box=(sumD&&sumD.boxscore&&sumD.boxscore.players)||[];const want=norm(l.player);const parts=(BOX[l.sport]||{})[l.stat];if(!parts)return {err:'unsupported'};
+  let found=false,dnp=false;const vals=parts.map(()=>0);
+  for(const team of box)for(const g of team.statistics||[]){const ath=(g.athletes||[]).find(a=>(l.eid&&String(a.athlete.id)===l.eid)||norm(a.athlete.displayName)===want);if(!ath)continue;found=true;if(ath.didNotPlay)dnp=true;
+    parts.forEach(([lab,spec,idx],i)=>{const [grp,key]=spec.split(':');if(grp!=='*'&&g.name!==grp)return;const j=(g.keys||[]).indexOf(key);if(j<0||!ath.stats||ath.stats[j]==null)return;
+      let v=String(ath.stats[j]);if(idx!=null)v=v.split(/[-\/]/)[idx];const n=parseFloat(v);if(isFinite(n))vals[i]=Math.max(vals[i],n)})}
+  return {found,dnp,vals,parts,total:vals.reduce((a,b)=>a+b,0)}}
+
+// ---------- evaluate ----------
+function elapsed(sport,st){const [P,M]=GAME_MIN[sport]||[4,12];const per=st.period||0;const c=String(st.displayClock||'0:00').split(':');const left=(+c[0]||0)+(+c[1]||0)/60;if(!per)return 0;return Math.min(1,((Math.min(per,P)-1)*M+(M-left))/(P*M))}
+function legState(l,lv){if(!lv||!lv.ev)return {k:'pre',txt:l.start?'Starts '+fmtT(l.start):'Waiting for game'};
+  const st=lv.status,state=st.type.state,v=lv.stat;
+  if(v&&v.err)return {k:'pre',txt:'Stat not tracked live'};
+  const t=v&&v.found?v.total:0;
+  if(state==='pre')return {k:'pre',txt:'Starts '+fmtT(l.start),t:0};
+  if(v&&v.dnp&&state==='post')return {k:'void',txt:'DNP, removed',t};
+  if(state==='post'){if(!v||!v.found)return {k:'void',txt:'Did not play, removed',t:0};if(t===l.line)return {k:'void',txt:'Tie, removed',t};const w=l.side==='Over'?t>l.line:t<l.line;return {k:w?'hit':'lost',txt:w?'Hit':'Missed',t,final:true}}
+  // live
+  if(l.side==='Over'&&t>l.line)return {k:'hit',txt:'Hit ✓',t};
+  if(l.side==='Under'&&t>l.line)return {k:'lost',txt:'Busted',t};
+  const f=elapsed(l.sport,st),proj=f>0.05?t/f:null;
+  const onPace=proj==null?null:(l.side==='Over'?proj>l.line:proj<l.line);
+  return {k:onPace===false?'behind':'pace',txt:proj==null?'Live':(onPace?'On pace':'Behind pace')+` · proj ${proj.toFixed(1)}`,t,live:true}}
+function slipState(s,ls){const n=s.legs.length;let hit=0,lost=0,voids=0,open=0,live=0;ls.forEach(x=>{if(x.k==='hit')hit++;else if(x.k==='lost')lost++;else if(x.k==='void')voids++;else{open++;}if(x.live)live++});
+  const effN=n-voids,miss=lost,table=(s.pay&&s.pay[s.type]&&s.pay[s.type][effN])||(s.pay&&s.pay.power&&s.pay.power[effN])||null;
+  const allFinal=ls.every(x=>x.final||x.k==='void');let mult=null,status;
+  if(effN<2&&allFinal){mult=1;status='Refunded'}
+  else if(s.type==='power'||!table||table.length===1){if(lost)status='Lost';else if(allFinal)status='Won';mult=lost?0:(allFinal&&table?table[0]:null)}
+  else{const maxMiss=table.length-1;if(miss>maxMiss)status='Lost',mult=0;else if(allFinal){mult=table[miss]||0;status=mult>1?'Won':mult>0?'Partial':'Lost'}}
+  const best=table?(s.type==='power'?(lost?0:table[0]):(miss<table.length?table[miss]:0)):null;
+  return {hit,lost,voids,open,live,status:status||(live?'Live':'Open'),mult,best,effN,allFinal:allFinal||status==='Lost'}}
+
+// ---------- render ----------
+const LIVE={};let lastTick=0;
+function render(){const shown=SL.filter(s=>tab==='open'?!s.done:s.done);let w=0,l=0,pl=0;
+  for(const s of SL)if(s.done&&s.result){if(s.result.mult>1)w++;else if(s.result.mult===0)l++;pl+=s.stake*(s.result.mult||0)-s.stake}
+  $('#sOpen').textContent=SL.filter(s=>!s.done).length;$('#sRec').textContent=`${w}-${l}`;$('#sPL').textContent=money(pl);$('#sPL').className=pl>0?'pos':pl<0?'neg':'';
+  $('#tOpen').classList.toggle('on',tab==='open');$('#tDone').classList.toggle('on',tab==='done');
+  if(!shown.length){$('#list').innerHTML=`<div class="card empty">${tab==='open'?'No open slips. In Ghost Picks, build a slip and tap Track live.':'No settled slips yet.'}</div>`;return}
+  $('#list').innerHTML=shown.map(s=>{const ls=s.done&&s.result&&s.result.legs?s.result.legs:s.legs.map((l,i)=>LIVE[s.id+'|'+i]||legState(l,null)),ss=s.result||slipState(s,ls);
+    const bcls=ss.status==='Won'?'won':ss.status==='Lost'?'lost':ss.status==='Live'?'live':'alive';
+    return `<div class="card slip"><div class="shead"><div><div class="t">${s.legs.length}-Pick ${s.type==='flex'?'Flex':'Power'}</div><div class="meta">${ss.hit} hit · ${ss.lost} missed · ${ss.open||0} to go${ss.voids?` · ${ss.voids} removed`:''}</div></div><span class="badge ${bcls}">${esc(ss.status)}${ss.status==='Live'?' ●':''}</span></div>`+
+    s.legs.map((l,i)=>{const x=ls[i],t=x.t||0,parts=(x.parts||LIVE[s.id+'|'+i+'|v']||null),mx=Math.max(l.line*1.3,t,1),pct=Math.min(100,t/mx*100),lp=Math.min(100,l.line/mx*100);
+      return `<div class="leg ${x.k}" id="leg-${esc(s.id)}-${i}"><div class="lt"><div><div class="nm">${esc(l.player)}</div><div class="meta">${l.side} ${esc(l.line)} ${esc(l.stat)}${l.game?' · '+esc(l.game):''}</div></div><div class="val">${x.k==='pre'?'–':t}<small> / ${esc(l.line)}</small></div></div>
+      <div class="prog"><i style="width:${pct.toFixed(1)}%"></i><span class="ln" style="left:${lp.toFixed(1)}%"></span></div>
+      <div class="lb"><span class="pill">${esc(x.txt)}</span><span>${esc(x.clock||'')}${parts?' · '+esc(parts):''}</span></div></div>`}).join('')+
+    `<div class="sfoot"><span>${ss.mult!=null&&ss.allFinal?`Paid ${ss.mult}x · <span class="${s.stake*ss.mult-s.stake>=0?'pos':'neg'}">${money(s.stake*ss.mult-s.stake)}</span>`:ss.best?`Pays ${ss.best}x if the rest hit · ${money(s.stake*ss.best)}`:'Can no longer pay'}</span>
+    <span class="acts"><input class="stake" type="number" inputmode="decimal" min="0" step="1" value="${s.stake}" data-stake="${esc(s.id)}" aria-label="Entry amount in dollars">${s.done?`<button data-reopen="${esc(s.id)}">Reopen</button>`:''}<button data-del="${esc(s.id)}">Delete</button></span></div></div>`}).join('')}
+
+// ---------- live loop ----------
+async function tick(force){const open=SL.filter(s=>!s.done);let anyLive=false,soon=false;
+  for(const s of open){const ls=[];
+    for(let i=0;i<s.legs.length;i++){const l=s.legs[i];const startMs=new Date(l.start).getTime();
+      if(!force&&isFinite(startMs)&&startMs-Date.now()>20*60e3&&LIVE[s.id+'|'+i]){ls.push(LIVE[s.id+'|'+i]);soon=soon||startMs-Date.now()<60*60e3;continue}
+      const ev=await findEvent(l);let st=null,stat=null;
+      if(ev){st=ev.status||ev.competitions[0].status;const state=st.type.state;if(state!=='pre'){const sum=await summary(l.sport,ev.id,true);stat=statOf(sum,l);if(sum&&sum.header)st=sum.header.competitions[0].status||st}}
+      const prev=LIVE[s.id+'|'+i];const x=legState(l,ev?{ev,status:st,stat}:null);x.clock=st?(st.type.state==='in'?st.type.shortDetail:st.type.state==='post'?'Final':''):'';
+      if(stat&&stat.parts&&stat.parts.length>1&&stat.found)LIVE[s.id+'|'+i+'|v']=stat.parts.map((p,j)=>`${stat.vals[j]} ${p[0]}`).join(' + ');
+      if(prev&&prev.k!=='hit'&&x.k==='hit'){toast(`✓ ${l.player} ${l.side} ${l.line} ${l.stat} hit!`);x.flash=true}
+      LIVE[s.id+'|'+i]=x;ls.push(x);if(x.live)anyLive=true;if(x.k==='pre'&&isFinite(startMs)&&startMs-Date.now()<30*60e3)soon=true}
+    const ss=slipState(s,ls);if(ss.allFinal&&!s.done){s.done=true;s.result={...ss,mult:ss.mult||0,allFinal:true,legs:ls.map((x,i)=>({k:x.k,txt:x.txt,t:x.t||0,clock:'Final',final:true,parts:LIVE[s.id+'|'+i+'|v']||''}))};save();toast(`Slip settled: ${ss.status}${ss.mult?' '+ss.mult+'x':''}`)}}
+  render();for(const k in LIVE)if(LIVE[k]&&LIVE[k].flash){const [id,i]=k.split('|');const el=document.getElementById(`leg-${id}-${i}`);if(el)el.classList.add('flash');LIVE[k].flash=false}
+  lastTick=Date.now();$('#dot').classList.toggle('live',anyLive);
+  $('#stat').textContent=(anyLive?'Live · ':'')+'updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});
+  clearTimeout(window._t);window._t=setTimeout(()=>tick(false),anyLive?15e3:soon?60e3:180e3)}
+
+// ---------- events ----------
+$('#tOpen').addEventListener('click',()=>{tab='open';render()});$('#tDone').addEventListener('click',()=>{tab='done';render()});
+$('#addCode').addEventListener('click',()=>{if(addPayload($('#code').value))$('#code').value=''});
+$('#list').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){if(d.dataset.arm){SL=SL.filter(s=>s.id!==d.dataset.del);save();render()}else{d.dataset.arm=1;d.textContent='Tap again'}return}
+  const r=e.target.closest('[data-reopen]');if(r){const s=SL.find(x=>x.id===r.dataset.reopen);if(s){s.done=false;delete s.result;save();tab='open';tick(true)}}});
+$('#list').addEventListener('change',e=>{const i=e.target.closest('[data-stake]');if(i){const s=SL.find(x=>x.id===i.dataset.stake);const v=parseFloat(i.value);if(s&&isFinite(v)&&v>=0){s.stake=v;save();render()}}});
+addEventListener('hashchange',fromHash);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastTick>10e3)tick(true)});
+fromHash();render();tick(true);
+}
+</script>
+</body>
+</html>
